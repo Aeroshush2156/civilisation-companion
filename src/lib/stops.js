@@ -3,7 +3,7 @@
 
 export const MAX_CLIP_SECONDS = 60
 
-// Rows come from: clips.select('id, episode_number, start_s, end_s, storage_path, places(...)')
+// Rows come from: clips.select('id, title, episode_number, start_s, end_s, storage_path, places(...)')
 export function flattenClips(rows) {
   return rows
     .filter((r) => r.places)
@@ -11,6 +11,7 @@ export function flattenClips(rows) {
       id: r.id,
       placeId: r.places.id,
       episode: r.episode_number,
+      title: r.title ?? null,
       name: r.places.name,
       country: r.places.country,
       lat: r.places.lat,
