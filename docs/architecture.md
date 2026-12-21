@@ -26,6 +26,10 @@ See `docs/adr/0001-map-and-directions.md` for the map decision and `docs/design.
 
 BBC material never enters git (see CLAUDE.md, Data in git). A local process reads the episode files and subtitles kept outside the repo, cuts short clips with ffmpeg, uploads them to the `clips` bucket and produces seed SQL for `places` and `clips`, which is run in the Supabase SQL editor. The service-role key is never put in `.env` or in GitHub secrets.
 
+## Supabase free tier
+
+This app runs on a separate Supabase account on the free tier (Apicius uses the other account's two free projects), with the preview and production projects both there. Free projects **pause after about a week of inactivity**. Before a trip, or after a quiet spell, open the project in the Supabase dashboard and restore it if it is paused, otherwise the app shows no places and clips fail to load. Free projects also have storage and bandwidth limits, so keep clips short and compressed. Keep a note of which account owns the projects.
+
 ## Manual Supabase setup (once per project)
 
 1. Create the project (preview first). Apply `supabase/migrations/` and `supabase/seed.sql`.
