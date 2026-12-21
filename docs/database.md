@@ -1,6 +1,6 @@
 # Database
 
-All tables have RLS enabled with SELECT policies for `authenticated` users only and no write policies. Rows are loaded by a local seed process, never by the browser. New sign-ups are disabled in Supabase Auth, so only the one hand-created account can read. Each table also needs an explicit `GRANT SELECT ... TO authenticated` (migration `20261221150000`); RLS policies alone give "permission denied" because new tables are not auto-exposed to the API roles.
+All tables have RLS enabled with SELECT policies for `authenticated` users only and no write policies. Rows are loaded by a local seed process, never by the browser. New sign-ups are disabled in Supabase Auth, so only the one hand-created account can read. Each table also needs an explicit `GRANT SELECT ... TO authenticated` (migration `20261221150000`); RLS policies alone give "permission denied" because new tables are not auto-exposed to the API roles. The seed script also needs the same for `service_role` (migration `20261221160000`).
 
 | Table | Columns | Notes |
 |---|---|---|
