@@ -52,6 +52,10 @@ Currently `secret-scan.yml` (gitleaks on PRs and pushes to `main`). Planned, mod
 
 Commit messages use the same prefix and a short lowercase imperative: `feature: add place map`.
 
+## UI design
+
+Follow `docs/design.md`: the look should match the series' title card and branding (warm, serif, catalogue-like), and avoid generic AI-template styling. Use theme tokens, not hardcoded colours.
+
 ## Keeping the docs up to date
 
 The README is a short front page; detail belongs in `docs/`.
