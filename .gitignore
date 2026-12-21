@@ -1,0 +1,23 @@
+# dependencies
+node_modules
+
+# environment variables
+.env
+.env.local
+.env.*.local
+
+# build output
+dist
+
+# editor
+.idea/
+.vscode/
+.DS_Store
+
+# Supabase CLI local state
+supabase/.temp/
+
+# source media (large; keep local or in Supabase Storage)
+media/
+*.mp4
+*.mkv
