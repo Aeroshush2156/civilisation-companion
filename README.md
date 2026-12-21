@@ -4,7 +4,14 @@ A phone web app that maps the places filmed in Kenneth Clark's 13-episode *Civil
 
 ## Status
 
-Early setup. The first-pass list of places and clip timestamps is built separately and will be imported into the database.
+Scaffold in place: map, place sheet with full-screen clip player, episode list and episode pages, running on sample data in demo mode. The places list and clips are loaded into Supabase from a local process and are never in this repo.
+
+## What it does
+
+- A map of the places filmed in the series, starting on Europe, with markers numbered by episode and a filter by episode.
+- Tap a place for its clip (plays full screen) and a button that opens directions in Google Maps.
+- "Near me" highlights the closest places.
+- An episode list, with each episode's places in order.
 
 ## Stack
 
@@ -14,3 +21,20 @@ React 19, Vite, Tailwind v4, shadcn/ui, React Router v7, Supabase (auth, Postgre
 
 - `CLAUDE.md`: working rules for Claude Code in this repo
 - `CONTRIBUTING.md`: branch, commit and PR workflow
+
+## Run it
+
+```bash
+npm install
+cp .env.example .env   # optional: add Supabase and Protomaps keys
+npm run dev
+npm test
+```
+
+## Structure
+
+```text
+src/        React app (components, pages, hooks, lib with unit-tested logic)
+supabase/   migrations and seed template
+docs/       architecture, database, design, ADRs
+```

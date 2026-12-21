@@ -1,3 +1,33 @@
 # Architecture
 
-Stub. To be filled in as CI, deployment and the Supabase projects are set up. Model it on Apicius: GitHub Actions deploys Vercel (frontend) and Supabase (migrations, functions), with separate preview and production projects.
+```text
+Phone (React PWA)  --loads-->  Vercel (static bundle)
+       |  \--map tiles-->  Protomaps
+       \--supabase-js-->  Supabase: Auth (Google), Postgres (RLS), Storage (private "clips")
+
+My Mac (never in git): episode mp4 + subtitles -> places list -> ffmpeg clips -> upload + seed SQL
+```
+
+See `docs/adr/0001-map-and-directions.md` for the map decision and `docs/design.md` for the look.
+
+## Layers
+
+- **Frontend:** React 19, Vite, Tailwind v4, React Router v7 (`BrowserRouter`). Without Supabase env vars it runs in demo mode with a few sample places (`src/data/demoStops.js`).
+- **Supabase:** Auth (Google sign-in, sign-ups disabled), Postgres with RLS, and a private Storage bucket. Preview and production are separate projects; local `.env` points at preview.
+- **Vercel:** hosts the static bundle. Security headers and the Content-Security-Policy are in `vercel.json`.
+
+## CI
+
+- `test.yml`: `npm test` and `npm run build` on every PR to `main`. Make it a required check.
+- `secret-scan.yml`: gitleaks on PRs and pushes to `main`. Required check.
+- Planned (modelled on Apicius): Vercel preview and production deploys, and migration deploys, each split into preview and production files.
+
+## Content pipeline (local only)
+
+BBC material never enters git (see CLAUDE.md, Data in git). A local process reads the episode files and subtitles kept outside the repo, cuts short clips with ffmpeg, uploads them to the `clips` bucket and produces seed SQL for `places` and `clips`, which is run in the Supabase SQL editor. The service-role key is never put in `.env` or in GitHub secrets.
+
+## Manual Supabase setup (once per project)
+
+1. Create the project (preview first). Apply `supabase/migrations/` and `supabase/seed.sql`.
+2. Auth: enable Google, then turn **off** "Allow new users to sign up". Create your own user first (sign in once before disabling sign-ups, or add the user in the dashboard).
+3. Add the site URL and redirect URLs (local dev, Vercel preview and production) under Auth, URL configuration.
