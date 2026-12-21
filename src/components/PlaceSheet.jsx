@@ -23,6 +23,7 @@ export default function PlaceSheet({ stop, stops, onSelect, onClose }) {
         {stop.country}
         {stop.confidence && stop.confidence !== 'high' && <span className="eyebrow ml-2">location {stop.confidence} confidence</span>}
       </p>
+      {stop.notes && <p className="mt-2 max-h-24 overflow-y-auto text-sm leading-snug text-foreground/80">{stop.notes}</p>}
       <button
         type="button"
         onClick={() => setPlaying(true)}
