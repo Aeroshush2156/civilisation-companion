@@ -25,6 +25,14 @@ describe('flattenClips', () => {
   })
 })
 
+describe('flattenClips titles', () => {
+  it('carries the clip title, or null when there is none', () => {
+    const withTitle = [{ ...rows[0], title: 'Vermeer, The Milkmaid' }]
+    expect(flattenClips(withTitle)[0].title).toBe('Vermeer, The Milkmaid')
+    expect(flattenClips([rows[1]])[0].title).toBeNull()
+  })
+})
+
 describe('stopsForEpisode', () => {
   it('returns only that episode in order', () => {
     const stops = flattenClips(rows)

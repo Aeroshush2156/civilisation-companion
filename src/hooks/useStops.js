@@ -3,7 +3,7 @@ import { supabase } from '@/lib/supabase'
 import { flattenClips } from '@/lib/stops'
 import { DEMO_STOPS } from '@/data/demoStops'
 
-const COLUMNS = 'id, episode_number, start_s, end_s, storage_path, places(id, name, country, lat, lon, location_confidence, notes)'
+const COLUMNS = 'id, title, episode_number, start_s, end_s, storage_path, places(id, name, country, lat, lon, location_confidence, notes)'
 
 // Loads every clip with its place once (about 85 rows) so the map pans without more requests.
 export function useStops() {

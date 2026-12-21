@@ -18,6 +18,7 @@ export default function PlaceSheet({ stop, stops, onSelect, onClose }) {
       <Button variant="ghost" size="icon" className="absolute right-2 top-2" onClick={onClose} aria-label="Close place"><X /></Button>
       <div className="eyebrow">Episode {stop.episode} · {episodeTitle(stop.episode)}</div>
       <h2 className="mt-1 pr-10 font-display text-2xl font-semibold leading-tight">{stop.name}</h2>
+      {stop.title && <p className="mt-1 pr-10 italic text-foreground/90">{stop.title}</p>}
       <p className="text-xs tracking-wide text-muted-foreground">
         {stop.country}
         {stop.confidence && stop.confidence !== 'high' && <span className="eyebrow ml-2">location {stop.confidence} confidence</span>}
