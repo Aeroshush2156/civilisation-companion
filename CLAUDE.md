@@ -102,7 +102,7 @@ CREATE POLICY "users can insert own <table_name>"
   WITH CHECK (auth.uid() = user_id);
 ```
 
-Reference data such as the places list is public read-only: enable RLS with a SELECT policy and no write policies.
+Places reference data is read-only: enable RLS with a SELECT policy and no write policies. Clip files go in a private Storage bucket with no public policy.
 
 ### Content safety
 
@@ -112,4 +112,6 @@ Reference data such as the places list is public read-only: enable RLS with a SE
 ### Data in git
 
 - Never commit keys, tokens or real personal data, including email addresses.
-- Source video files (`*.mp4`) and subtitles are not committed. Only derived data (places list, timestamps) is.
+- **This repo is public. No BBC material ever goes in git**: no clips or video (`*.mp4`, `*.mkv` and any other media), no subtitles or transcripts (`*.srt`, `*.vtt`, transcript text), and no places list or timestamp data that carries quotes from the programme (e.g. `civilisation_places.csv` / `.json` with quote columns).
+- All of that lives only in Supabase: clips in a **private** Storage bucket (served by signed URL), places and timestamps in Postgres behind RLS. Seed it with a local script that reads files kept outside the repo; never commit the input files or generated seed SQL containing them.
+- Before every commit, check `git status` for media, subtitle, transcript or places files. If one is staged, unstage it and tell the human.
