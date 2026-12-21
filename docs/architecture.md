@@ -32,6 +32,6 @@ This app runs on a separate Supabase account on the free tier (Apicius uses the 
 
 ## Manual Supabase setup (once per project)
 
-1. Create the project (preview first). Apply `supabase/migrations/` and `supabase/seed.sql`.
+1. Create the project (preview first). Apply `supabase/migrations/` and `supabase/seed.sql`. Apply every file in order, including the grant migration, or the app shows "permission denied for table clips".
 2. Auth: enable Google, then turn **off** "Allow new users to sign up". Create your own user first (sign in once before disabling sign-ups, or add the user in the dashboard).
 3. Add the site URL and redirect URLs (local dev, Vercel preview and production) under Auth, URL configuration.
