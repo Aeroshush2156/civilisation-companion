@@ -17,7 +17,26 @@ dist
 # Supabase CLI local state
 supabase/.temp/
 
-# source media (large; keep local or in Supabase Storage)
+# BBC material: never in git (repo is public). Lives in Supabase only.
 media/
+clips/
+subs/
+subs-text/
+transcripts/
+places/
+data/private/
 *.mp4
 *.mkv
+*.mov
+*.m4v
+*.webm
+*.avi
+*.mp3
+*.m4a
+*.wav
+*.srt
+*.vtt
+*.ass
+*.sub
+*civilisation_places*
+seed.local.sql
