@@ -1,0 +1,44 @@
+import { useState } from 'react'
+import { ChevronLeft, ChevronRight, Navigation, Play, X } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import PlayerOverlay from '@/components/PlayerOverlay'
+import { episodeTitle } from '@/data/episodes'
+import { directionsUrl } from '@/lib/googleMaps'
+import { clipLength, neighbours } from '@/lib/stops'
+
+export default function PlaceSheet({ stop, stops, onSelect, onClose }) {
+  const [playing, setPlaying] = useState(false)
+  const { prev, next } = neighbours(stops, stop.id)
+  const link = directionsUrl(stop.lat, stop.lon)
+
+  const go = (target) => { setPlaying(false); onSelect(target.id) }
+
+  return (
+    <section className="absolute inset-x-0 bottom-0 z-10 border-t-2 border-accent bg-panel p-4 shadow-[0_-8px_24px_rgba(0,0,0,0.45)]" aria-label="Place">
+      <Button variant="ghost" size="icon" className="absolute right-2 top-2" onClick={onClose} aria-label="Close place"><X /></Button>
+      <div className="eyebrow">Episode {stop.episode} · {episodeTitle(stop.episode)}</div>
+      <h2 className="mt-1 pr-10 font-display text-2xl font-semibold leading-tight">{stop.name}</h2>
+      <p className="text-xs tracking-wide text-muted-foreground">
+        {stop.country}
+        {stop.confidence && stop.confidence !== 'high' && <span className="eyebrow ml-2">location {stop.confidence} confidence</span>}
+      </p>
+      <button
+        type="button"
+        onClick={() => setPlaying(true)}
+        className="my-3 flex h-28 w-full cursor-pointer items-center justify-center gap-3 border border-border bg-black/50 text-sm uppercase tracking-[0.12em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        <Play aria-hidden /> Play clip · {clipLength(stop)} s
+      </button>
+      <div className="flex gap-2">
+        <Button variant="outline" className="min-w-0 flex-1 px-2" disabled={!prev} onClick={() => go(prev)}><ChevronLeft /> Prev</Button>
+        {link ? (
+          <Button asChild className="min-w-0 flex-[2] px-2"><a href={link} target="_blank" rel="noopener noreferrer"><Navigation /> Google Maps</a></Button>
+        ) : (
+          <Button className="flex-[2]" disabled>No location yet</Button>
+        )}
+        <Button variant="outline" className="min-w-0 flex-1 px-2" disabled={!next} onClick={() => go(next)}>Next <ChevronRight /></Button>
+      </div>
+      {playing && <PlayerOverlay stop={stop} onClose={() => setPlaying(false)} />}
+    </section>
+  )
+}

@@ -1,3 +1,13 @@
 # Database
 
-Stub. Add a row per table as migrations land. Planned: `places` (episode, place, coordinates, clip start and end seconds, confidence).
+All tables have RLS enabled with SELECT policies for `authenticated` users only and no write policies. Rows are loaded by a local seed process, never by the browser. New sign-ups are disabled in Supabase Auth, so only the one hand-created account can read.
+
+| Table | Columns | Notes |
+|---|---|---|
+| `episodes` | `number` (PK, 1 to 13), `title` | Seeded from `supabase/seed.sql` (public titles). |
+| `places` | `id` (PK), `name`, `country`, `lat`, `lon`, `location_confidence` (`high`/`medium`/`low`), `notes`, `created_at` | One row per physical place. `lat` and `lon` are both null when the place is unlocated. `notes` are our own words, never programme quotes. |
+| `clips` | `id` (PK), `place_id` (FK), `episode_number` (FK), `start_s`, `end_s`, `storage_path`, `created_at` | One row per appearance of a place in an episode. `start_s` and `end_s` are seconds in the source episode, kept so a clip can be re-cut. `storage_path` is the cut clip in the `clips` bucket. |
+
+**Storage:** bucket `clips` is private. A SELECT policy on `storage.objects` lets signed-in users read it; the app requests a one-hour signed URL when a clip is played.
+
+Planned: `visits` (a "been there" tick, per user).

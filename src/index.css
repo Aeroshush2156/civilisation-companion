@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* Colours and fonts come from docs/design.md. Use these tokens, never hardcoded colours.
+   One visual world: dark green museum catalogue, parchment text, terracotta and ochre accents. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-panel: var(--panel);
+  --color-land: var(--land);
+  --color-sea: var(--sea);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-teal: var(--teal);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --font-display: 'Cormorant Variable', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Source Serif 4 Variable', Georgia, serif;
+}
+
+:root {
+  color-scheme: dark;
+  --background: #17261f;
+  --foreground: #f1e8d4;
+  --panel: #1f3329;
+  --land: #2c4338;
+  --sea: #1b2f27;
+  --primary: #b5533c;
+  --primary-foreground: #f1e8d4;
+  --accent: #c79a3b;
+  --accent-foreground: #1d1712;
+  --teal: #4f7f7a;
+  --muted-foreground: #b9ad94;
+  --border: #8a6350;
+  --ring: #c79a3b;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-text-size-adjust: 100%;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.65rem;
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

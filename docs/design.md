@@ -26,3 +26,14 @@ The app should feel like the series, not like a generic app template. Reference:
 - Put palette and fonts in Tailwind theme tokens (`src/index.css`); do not hardcode colours in components.
 - Check each new screen against this note before opening a PR.
 - Any imagery from the programme or its artwork stays out of git (see CLAUDE.md).
+
+## Clip playback
+
+- Playing a clip takes over the **whole screen** (full-screen player, landscape-friendly), not an inline box in the place sheet. The place sheet shows a poster frame and a play button; closing the player returns to the same place sheet.
+- Controls stay minimal: play/pause, a scrubber, close. Use the browser's native full-screen where available (iOS Safari uses its own player).
+- The wireframe shows the inline version only, for simplicity.
+
+## Map
+
+- The map opens on Europe, where nearly all the places are; pan and zoom reach the rest.
+- Directions go to the Google Maps app by deep link (see `docs/adr/0001-map-and-directions.md`).

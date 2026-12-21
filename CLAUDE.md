@@ -40,7 +40,9 @@ Every change goes on a dedicated branch, never directly on `main`.
 
 ## CI/CD
 
-Currently `secret-scan.yml` (gitleaks on PRs and pushes to `main`). Planned, modelled on Apicius: `test.yml` (required check), frontend preview and production deploys, and migration and function deploys, each split into preview and production files. Update this section and `docs/architecture.md` when they are added.
+- `test.yml`: `npm test` and `npm run build` on every PR to `main` (required check).
+- `secret-scan.yml`: gitleaks on PRs and pushes to `main`.
+- Planned, modelled on Apicius: frontend preview and production deploys, and migration and function deploys, each split into preview and production files. Update this section and `docs/architecture.md` when they are added.
 
 ## Branch names and commit messages
 

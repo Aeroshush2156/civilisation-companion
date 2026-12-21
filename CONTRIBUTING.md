@@ -15,7 +15,7 @@ Branch: `prefix/short-slug` (e.g. `feature/place-map`). Commit messages use the 
 ## Workflow
 
 1. Update `main`, then create a branch from it.
-2. Make changes, run `npm test` and `npm run build`.
+2. Make changes, run `npm test` and `npm run build`. Local setup: `npm install`, copy `.env.example` to `.env`, `npm run dev` (http://localhost:5173). Without Supabase values the app runs in demo mode.
 3. Commit, push the branch, open a PR to `main`.
 4. Wait for checks (tests, secret scan, and the preview deploy once it exists) to go green.
 5. Squash and merge. The branch must be up to date with `main` first.
@@ -28,4 +28,4 @@ Branch: `prefix/short-slug` (e.g. `feature/place-map`). Commit messages use the 
 
 ## CI
 
-Currently: `secret-scan.yml` (gitleaks) and Dependabot. To be added with the app scaffold: `test.yml`, and Vercel and Supabase deploy workflows modelled on Apicius.
+`test.yml` (tests and build), `secret-scan.yml` (gitleaks) and Dependabot. Vercel and Supabase deploy workflows, modelled on Apicius, are still to be added.
