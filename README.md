@@ -8,6 +8,7 @@ Scaffold in place: map, place sheet with full-screen clip player, episode list a
 
 ## What it does
 
+- Each clip player shows an "Excerpt only" note linking to the series on JustWatch for the visitor's country.
 - A map of the places filmed in the series, starting on Europe, with markers numbered by episode and a filter by episode.
 - Tap a place for its clip (plays full screen) and a button that opens directions in Google Maps.
 - "Near me" highlights the closest places.

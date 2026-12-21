@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { X } from 'lucide-react'
 import { getClipUrl } from '@/lib/supabase'
+import { fullSeriesUrl } from '@/lib/fullSeries'
 import { Button } from '@/components/ui/button'
 
 // Playing a clip takes over the whole screen (docs/design.md, Clip playback).
@@ -37,6 +38,12 @@ export default function PlayerOverlay({ stop, onClose }) {
           <p className="px-6 text-center text-muted-foreground">{state.error ?? 'Loading clip…'}</p>
         )}
       </div>
+      <p className="p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-center text-sm text-muted-foreground">
+        Excerpt only.{' '}
+        <a className="underline" href={fullSeriesUrl()} target="_blank" rel="noopener noreferrer">
+          Find the full series to watch or buy
+        </a>
+      </p>
     </div>
   )
 }
