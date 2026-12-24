@@ -25,6 +25,7 @@ export function workFacts(work) {
     ['Size', work.size],
     ['Now in', work.museum],
     ['Visiting', work.visiting],
+    ['Checked against', work.sources?.length ? work.sources.join(', ') : null],
   ]
   return rows.filter(([, value]) => value).map(([label, value]) => ({ label, value }))
 }

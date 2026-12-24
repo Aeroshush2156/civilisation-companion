@@ -26,6 +26,10 @@ describe('workFacts', () => {
       style: 'Rococo', commissioner: 'Langheim Abbey', medium: null, size: null, museum: null, visiting: 'Yes: open daily' })
     expect(rows.map((r) => r.label)).toEqual(['Architect', 'Built', 'Style', 'Commissioned by', 'Visiting'])
   })
+  it('lists the sources a work was checked against', () => {
+    const rows = workFacts({ kind: 'object', creator: 'X', sources: ['V&A', 'Wikipedia'] })
+    expect(rows.at(-1)).toEqual({ label: 'Checked against', value: 'V&A, Wikipedia' })
+  })
   it('returns nothing when there is no work', () => {
     expect(workFacts(null)).toEqual([])
   })
