@@ -15,11 +15,11 @@ export function formatYears({ yearStarted, yearCompleted, circa }) {
   return null
 }
 
-const CREATOR_LABEL = { painting: 'Artist', sculpture: 'Artist', building: 'Architect', interior: 'Designer', object: 'Maker' }
+const CREATOR_LABEL = { painting: 'Artist', sculpture: 'Artist', building: 'Architect', interior: 'Designer', object: 'Maker', site: 'Designer' }
 
 export function workFacts(work) {
   if (!work) return []
-  const dateLabel = work.kind === 'building' ? 'Built' : 'Completed'
+  const dateLabel = work.kind === 'building' ? 'Built' : work.kind === 'site' ? 'Laid out' : 'Completed'
   const rows = [
     [CREATOR_LABEL[work.kind] ?? 'Creator', work.creator],
     [dateLabel, formatYears(work)],

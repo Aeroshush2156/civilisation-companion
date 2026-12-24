@@ -34,6 +34,10 @@ describe('workFacts', () => {
       style: 'Rococo', commissioner: 'Langheim Abbey', medium: null, size: null, museum: null, visiting: 'Yes: open daily' })
     expect(rows.map((r) => r.label)).toEqual(['Architect', 'Built', 'Style', 'Commissioned by', 'Visiting', 'Checked against'])
   })
+  it('calls the creator designer for sites such as gardens and squares', () => {
+    const rows = workFacts({ kind: 'site', creator: 'André Le Nôtre', yearStarted: 1664, yearCompleted: 1664, circa: false })
+    expect(rows.map((r) => r.label).slice(0, 2)).toEqual(['Designer', 'Laid out'])
+  })
   it('lists the sources a work was checked against', () => {
     const rows = workFacts({ kind: 'object', creator: 'X', sources: ['V&A', 'Wikipedia'] })
     expect(rows.at(-1)).toEqual({ label: 'Checked against', value: 'V&A, Wikipedia' })
