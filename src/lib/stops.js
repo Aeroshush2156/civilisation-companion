@@ -3,7 +3,7 @@
 
 export const MAX_CLIP_SECONDS = 60
 
-// Rows come from: clips.select('id, title, episode_number, start_s, end_s, storage_path, places(...)')
+// Rows come from: clips.select('id, title, episode_number, start_s, end_s, storage_path, places(...), works(...)')
 export function flattenClips(rows) {
   return rows
     .filter((r) => r.places)
@@ -18,11 +18,21 @@ export function flattenClips(rows) {
       lon: r.places.lon,
       confidence: r.places.location_confidence,
       notes: r.places.notes,
+      work: r.works ? toWork(r.works) : null,
       startS: r.start_s,
       endS: r.end_s,
       storagePath: r.storage_path,
     }))
     .sort((a, b) => a.episode - b.episode || a.startS - b.startS)
+}
+
+function toWork(w) {
+  return {
+    title: w.title, kind: w.kind, creator: w.creator,
+    yearStarted: w.year_started, yearCompleted: w.year_completed, circa: w.circa,
+    style: w.style, commissioner: w.commissioner, medium: w.medium, size: w.size,
+    museum: w.museum, visiting: w.visiting,
+  }
 }
 
 export function stopsForEpisode(stops, episode) {

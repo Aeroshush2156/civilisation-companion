@@ -1,0 +1,32 @@
+import { describe, it, expect } from 'vitest'
+import { workFacts, formatYears } from '@/lib/facts'
+
+describe('formatYears', () => {
+  it('shows a single year, a range, or nothing', () => {
+    expect(formatYears({ yearStarted: 1738, yearCompleted: 1738, circa: false })).toBe('1738')
+    expect(formatYears({ yearStarted: 1743, yearCompleted: 1772, circa: false })).toBe('1743–1772')
+    expect(formatYears({ yearStarted: null, yearCompleted: 1512, circa: false })).toBe('1512')
+    expect(formatYears({ yearStarted: 1664, yearCompleted: null, circa: false })).toBe('begun 1664')
+    expect(formatYears({ yearStarted: null, yearCompleted: null, circa: false })).toBeNull()
+  })
+  it('marks approximate dates with c.', () => {
+    expect(formatYears({ yearStarted: 1718, yearCompleted: 1719, circa: true })).toBe('c. 1718–1719')
+  })
+})
+
+describe('workFacts', () => {
+  it('lists only the facts that are known, creator first', () => {
+    const rows = workFacts({ kind: 'painting', creator: 'Antoine Watteau', yearStarted: 1718, yearCompleted: 1719, circa: true,
+      style: 'Rococo', commissioner: null, medium: 'Oil on canvas', size: '184 × 149 cm', museum: 'Louvre, Paris', visiting: null })
+    expect(rows.map((r) => r.label)).toEqual(['Artist', 'Completed', 'Style', 'Medium', 'Size', 'Now in'])
+    expect(rows[0].value).toBe('Antoine Watteau')
+  })
+  it('calls the creator architect for buildings and adds visiting', () => {
+    const rows = workFacts({ kind: 'building', creator: 'Balthasar Neumann', yearStarted: 1743, yearCompleted: 1772, circa: false,
+      style: 'Rococo', commissioner: 'Langheim Abbey', medium: null, size: null, museum: null, visiting: 'Yes: open daily' })
+    expect(rows.map((r) => r.label)).toEqual(['Architect', 'Built', 'Style', 'Commissioned by', 'Visiting'])
+  })
+  it('returns nothing when there is no work', () => {
+    expect(workFacts(null)).toEqual([])
+  })
+})

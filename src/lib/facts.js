@@ -1,0 +1,30 @@
+// Basic facts about the work a clip shows (painting, building, ...), as label/value rows for display.
+// Only facts that are known are listed.
+
+export function formatYears({ yearStarted, yearCompleted, circa }) {
+  const prefix = circa ? 'c. ' : ''
+  if (yearStarted != null && yearCompleted != null) {
+    return yearStarted === yearCompleted ? `${prefix}${yearCompleted}` : `${prefix}${yearStarted}–${yearCompleted}`
+  }
+  if (yearCompleted != null) return `${prefix}${yearCompleted}`
+  if (yearStarted != null) return `begun ${prefix}${yearStarted}`
+  return null
+}
+
+const CREATOR_LABEL = { painting: 'Artist', sculpture: 'Artist', building: 'Architect', interior: 'Designer', object: 'Maker' }
+
+export function workFacts(work) {
+  if (!work) return []
+  const dateLabel = work.kind === 'building' ? 'Built' : 'Completed'
+  const rows = [
+    [CREATOR_LABEL[work.kind] ?? 'Creator', work.creator],
+    [dateLabel, formatYears(work)],
+    ['Style', work.style],
+    ['Commissioned by', work.commissioner],
+    ['Medium', work.medium],
+    ['Size', work.size],
+    ['Now in', work.museum],
+    ['Visiting', work.visiting],
+  ]
+  return rows.filter(([, value]) => value).map(([label, value]) => ({ label, value }))
+}
