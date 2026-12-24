@@ -27,7 +27,7 @@ export default function PlaceSheet({ stop, stops, onSelect, onClose }) {
       </p>
       {stop.notes && <p className="mt-2 max-h-24 overflow-y-auto text-sm leading-snug text-foreground/80">{stop.notes}</p>}
       {facts.length > 0 && (
-        <details className="mt-2 border-t border-border pt-2">
+        <details open className="mt-2 border-t border-border pt-2">
           <summary className="eyebrow cursor-pointer">Facts</summary>
           <dl className="mt-2 grid max-h-32 grid-cols-[auto_1fr] gap-x-3 gap-y-1 overflow-y-auto text-sm leading-snug">
             {facts.map(({ label, value }) => (
