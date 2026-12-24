@@ -14,17 +14,25 @@ describe('formatYears', () => {
   })
 })
 
+describe('formatYears BC', () => {
+  it('writes negative years as BC', () => {
+    expect(formatYears({ yearStarted: -447, yearCompleted: -432, circa: false })).toBe('447–432 BC')
+    expect(formatYears({ yearStarted: null, yearCompleted: -16, circa: true })).toBe('c. 16 BC')
+  })
+})
+
 describe('workFacts', () => {
   it('lists only the facts that are known, creator first', () => {
     const rows = workFacts({ kind: 'painting', creator: 'Antoine Watteau', yearStarted: 1718, yearCompleted: 1719, circa: true,
       style: 'Rococo', commissioner: null, medium: 'Oil on canvas', size: '184 × 149 cm', museum: 'Louvre, Paris', visiting: null })
-    expect(rows.map((r) => r.label)).toEqual(['Artist', 'Completed', 'Style', 'Medium', 'Size', 'Now in'])
+    expect(rows.map((r) => r.label)).toEqual(['Artist', 'Completed', 'Style', 'Medium', 'Size', 'Now in', 'Checked against'])
+    expect(rows.at(-1).value).toBe('Unchecked')
     expect(rows[0].value).toBe('Antoine Watteau')
   })
   it('calls the creator architect for buildings and adds visiting', () => {
     const rows = workFacts({ kind: 'building', creator: 'Balthasar Neumann', yearStarted: 1743, yearCompleted: 1772, circa: false,
       style: 'Rococo', commissioner: 'Langheim Abbey', medium: null, size: null, museum: null, visiting: 'Yes: open daily' })
-    expect(rows.map((r) => r.label)).toEqual(['Architect', 'Built', 'Style', 'Commissioned by', 'Visiting'])
+    expect(rows.map((r) => r.label)).toEqual(['Architect', 'Built', 'Style', 'Commissioned by', 'Visiting', 'Checked against'])
   })
   it('lists the sources a work was checked against', () => {
     const rows = workFacts({ kind: 'object', creator: 'X', sources: ['V&A', 'Wikipedia'] })
