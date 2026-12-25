@@ -13,6 +13,7 @@ Scaffold in place: map, place sheet with full-screen clip player, episode list a
 - Tap a place for its clip (plays full screen) and a button that opens directions in Google Maps.
 - "Near me" highlights the closest places.
 - An episode list, with each episode's places in order.
+- Mark a place as "seen in real life". Ticks are per work, so a painting shown in several clips counts once, and each episode shows how many you have seen.
 
 ## Stack
 

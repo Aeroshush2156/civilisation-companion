@@ -8,7 +8,7 @@ import { EPISODES } from '@/data/episodes'
 import { nearestStops } from '@/lib/stops'
 import { cn } from '@/lib/utils'
 
-export default function MapPage({ stops }) {
+export default function MapPage({ stops, visits }) {
   const [params, setParams] = useSearchParams()
   const [filter, setFilter] = useState(0)
   const [here, setHere] = useState(null)
@@ -64,7 +64,7 @@ export default function MapPage({ stops }) {
           <LocateFixed /> Near me
         </Button>
         {geoError && <p role="alert" className="absolute inset-x-3 top-14 border border-border bg-panel p-2 text-xs">{geoError}</p>}
-        {selected && <PlaceSheet stop={selected} stops={shown} onSelect={select} onClose={() => select(null)} />}
+        {selected && <PlaceSheet stop={selected} stops={shown} visits={visits} onSelect={select} onClose={() => select(null)} />}
       </div>
     </div>
   )

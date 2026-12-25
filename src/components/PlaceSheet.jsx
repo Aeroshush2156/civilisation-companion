@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronLeft, ChevronRight, Navigation, Play, X } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, Navigation, Play, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import PlayerOverlay from '@/components/PlayerOverlay'
 import { episodeTitle } from '@/data/episodes'
@@ -7,10 +7,11 @@ import { directionsUrl } from '@/lib/googleMaps'
 import { clipLength, neighbours } from '@/lib/stops'
 import { workFacts } from '@/lib/facts'
 
-export default function PlaceSheet({ stop, stops, onSelect, onClose }) {
+export default function PlaceSheet({ stop, stops, visits, onSelect, onClose }) {
   const [playing, setPlaying] = useState(false)
   const { prev, next } = neighbours(stops, stop.id)
   const facts = workFacts(stop.work)
+  const seen = visits.isSeen(stop)
   const link = directionsUrl(stop.lat, stop.lon)
 
   const go = (target) => { setPlaying(false); onSelect(target.id) }
@@ -46,6 +47,10 @@ export default function PlaceSheet({ stop, stops, onSelect, onClose }) {
       >
         <Play aria-hidden /> Play clip · {clipLength(stop)} s
       </button>
+      <Button variant={seen ? 'default' : 'outline'} className="mb-2 w-full" aria-pressed={seen} onClick={() => visits.toggle(stop)}>
+        <Check /> {seen ? 'Seen in real life' : 'Mark as seen in real life'}
+      </Button>
+      {visits.error && <p role="alert" className="mb-2 text-xs text-destructive">Could not save: {visits.error}</p>}
       <div className="flex gap-2">
         <Button variant="outline" className="min-w-0 flex-1 px-2" disabled={!prev} onClick={() => go(prev)}><ChevronLeft /> Prev</Button>
         {link ? (
