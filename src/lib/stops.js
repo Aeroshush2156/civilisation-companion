@@ -1,6 +1,8 @@
 // A "stop" is one appearance of a place in an episode: a clip row joined with its place.
 // The map, the episode pages and the place sheet all work with stops.
 
+import { toSuggestions } from '@/lib/similar'
+
 export const MAX_CLIP_SECONDS = 60
 
 // Rows come from: clips.select('id, title, episode_number, start_s, end_s, storage_path, places(...), works(...)')
@@ -36,6 +38,7 @@ function toWork(w) {
     style: w.style, commissioner: w.commissioner, medium: w.medium, size: w.size,
     museum: w.museum, visiting: w.visiting, sources: w.sources ?? [],
     wikipediaUrl: w.wikipedia_url ?? null, wikipediaTitle: w.wikipedia_title ?? null, wikipediaKind: w.wikipedia_kind ?? null,
+    similar: toSuggestions(w.work_suggestions),
   }
 }
 

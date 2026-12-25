@@ -8,6 +8,7 @@ import { clipLength, neighbours } from '@/lib/stops'
 import { workFacts } from '@/lib/facts'
 import { visitLink } from '@/lib/visitLink'
 import { wikipediaLink } from '@/lib/wikipediaLink'
+import { stopForSuggestion } from '@/lib/similar'
 
 export default function PlaceSheet({ stop, stops, visits, onSelect, onClose }) {
   const [playing, setPlaying] = useState(false)
@@ -16,6 +17,7 @@ export default function PlaceSheet({ stop, stops, visits, onSelect, onClose }) {
   const seen = visits.isSeen(stop)
   const link = directionsUrl(stop.lat, stop.lon)
   const wiki = wikipediaLink({ url: stop.work?.wikipediaUrl, title: stop.work?.wikipediaTitle, kind: stop.work?.wikipediaKind })
+  const similar = stop.work?.similar ?? []
   const visit = visitLink({ url: stop.visitUrl, kind: stop.visitKind })
 
   const go = (target) => { setPlaying(false); onSelect(target.id) }
@@ -45,6 +47,27 @@ export default function PlaceSheet({ stop, stops, visits, onSelect, onClose }) {
           {wiki && (
             <a href={wiki.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm underline underline-offset-2"><ExternalLink className="size-3.5" aria-hidden /> {wiki.label}</a>
           )}
+        </details>
+      )}
+      {similar.length > 0 && (
+        <details className="mt-2 border-t border-border pt-2">
+          <summary className="eyebrow cursor-pointer">Explore similar</summary>
+          <ul className="mt-2 max-h-48 space-y-3 overflow-y-auto text-sm leading-snug">
+            {similar.map((s) => {
+              const inApp = stopForSuggestion(stops, s)
+              return (
+                <li key={s.id}>
+                  <div className="font-semibold">{s.title}{s.creator && <span className="font-normal text-muted-foreground"> · {s.creator}</span>}</div>
+                  <div className="text-muted-foreground">{s.location}</div>
+                  <div className="text-foreground/85">{s.why}</div>
+                  <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+                    {s.wiki && <a href={s.wiki.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline underline-offset-2"><ExternalLink className="size-3.5" aria-hidden /> Wikipedia</a>}
+                    {inApp && <button type="button" onClick={() => go(inApp)} className="cursor-pointer underline underline-offset-2">In your app: Episode {inApp.episode}</button>}
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
         </details>
       )}
       <button
