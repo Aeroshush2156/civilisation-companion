@@ -20,7 +20,8 @@ See `docs/adr/0001-map-and-directions.md` for the map decision and `docs/design.
 
 - `test.yml`: `npm test` and `npm run build` on every PR to `main`. Make it a required check.
 - `secret-scan.yml`: gitleaks on PRs and pushes to `main`. Required check.
-- Planned (modelled on Apicius): Vercel preview and production deploys, and migration deploys, each split into preview and production files.
+- `deploy-vercel.yml`: on push to `main`, builds and deploys to Vercel with the CLI. For now the build points at the **preview** Supabase project (the only one with data); switch the `VITE_*` secrets when production Supabase is set up.
+- Planned (modelled on Apicius): Vercel preview deploys per PR, and migration deploys, each split into preview and production files.
 
 ## Content pipeline (local only)
 
@@ -35,3 +36,11 @@ This app runs on a separate Supabase account on the free tier (Apicius uses the 
 1. Create the project (preview first). Apply `supabase/migrations/` and `supabase/seed.sql`. Apply every file in order, including the grant migration, or the app shows "permission denied for table clips".
 2. Auth: enable Google, then turn **off** "Allow new users to sign up". Create your own user first (sign in once before disabling sign-ups, or add the user in the dashboard).
 3. Add the site URL and redirect URLs (local dev, Vercel preview and production) under Auth, URL configuration.
+
+## Putting the app on a phone (Vercel setup, once)
+
+1. Create a Vercel project `civilisation-companion` (no Git connection needed) and an access token.
+2. GitHub repo settings, Secrets and variables, Actions: add `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` (from `.vercel/project.json` after `npx vercel link`, or the project settings), `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON`, `VITE_PROTOMAPS_KEY`.
+3. Supabase Auth, URL configuration: add the Vercel address as site URL and redirect URL.
+4. Protomaps: add the Vercel address to the key's allowed origins.
+5. Run the "Deploy to Vercel" workflow, open the address on the phone, then Share, Add to Home Screen.
