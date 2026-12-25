@@ -42,6 +42,11 @@ describe('workFacts', () => {
     const rows = workFacts({ kind: 'object', creator: 'X', sources: ['V&A', 'Wikipedia'] })
     expect(rows.at(-1)).toEqual({ label: 'Checked against', value: 'V&A, Wikipedia' })
   })
+  it('lists artists of the same time before the sources', () => {
+    const rows = workFacts({ kind: 'painting', creator: 'X', contemporaries: 'Lancret (1690–1743), Pater (1695–1736)', sources: ['Wikipedia'] })
+    expect(rows.map((r) => r.label)).toEqual(['Artist', 'Artists of the same time', 'Checked against'])
+    expect(rows[1].value).toBe('Lancret (1690–1743), Pater (1695–1736)')
+  })
   it('returns nothing when there is no work', () => {
     expect(workFacts(null)).toEqual([])
   })

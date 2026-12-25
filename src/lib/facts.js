@@ -29,6 +29,7 @@ export function workFacts(work) {
     ['Size', work.size],
     ['Now in', work.museum],
     ['Visiting', work.visiting],
+    ['Artists of the same time', work.contemporaries],
     ['Checked against', work.sources?.length ? work.sources.join(', ') : 'Unchecked'],
   ]
   return rows.filter(([, value]) => value).map(([label, value]) => ({ label, value }))
