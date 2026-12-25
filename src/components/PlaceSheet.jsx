@@ -5,10 +5,12 @@ import PlayerOverlay from '@/components/PlayerOverlay'
 import { episodeTitle } from '@/data/episodes'
 import { directionsUrl } from '@/lib/googleMaps'
 import { clipLength, neighbours } from '@/lib/stops'
+import { workFacts } from '@/lib/facts'
 
 export default function PlaceSheet({ stop, stops, onSelect, onClose }) {
   const [playing, setPlaying] = useState(false)
   const { prev, next } = neighbours(stops, stop.id)
+  const facts = workFacts(stop.work)
   const link = directionsUrl(stop.lat, stop.lon)
 
   const go = (target) => { setPlaying(false); onSelect(target.id) }
@@ -24,6 +26,19 @@ export default function PlaceSheet({ stop, stops, onSelect, onClose }) {
         {stop.confidence && stop.confidence !== 'high' && <span className="eyebrow ml-2">location {stop.confidence} confidence</span>}
       </p>
       {stop.notes && <p className="mt-2 max-h-24 overflow-y-auto text-sm leading-snug text-foreground/80">{stop.notes}</p>}
+      {facts.length > 0 && (
+        <details open className="mt-2 border-t border-border pt-2">
+          <summary className="eyebrow cursor-pointer">Facts</summary>
+          <dl className="mt-2 grid max-h-32 grid-cols-[auto_1fr] gap-x-3 gap-y-1 overflow-y-auto text-sm leading-snug">
+            {facts.map(({ label, value }) => (
+              <div key={label} className="contents">
+                <dt className="text-muted-foreground">{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+      )}
       <button
         type="button"
         onClick={() => setPlaying(true)}

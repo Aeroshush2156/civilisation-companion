@@ -80,3 +80,13 @@ describe('nearestStops', () => {
     expect(nearestStops(stops, { lat: 43.8, lon: 4.3 }, 1)).toHaveLength(1)
   })
 })
+
+describe('flattenClips works', () => {
+  it('attaches the joined work, or null when the clip has none', () => {
+    const work = { title: 'W', kind: 'building', creator: 'X', year_started: 1700, year_completed: 1710, circa: false,
+      style: 'Baroque', commissioner: null, medium: null, size: null, museum: null, visiting: null }
+    const stops = flattenClips([{ ...rows[0], works: work }, rows[1]])
+    expect(stops.find((s) => s.id === 'c2').work).toMatchObject({ title: 'W', yearStarted: 1700, yearCompleted: 1710, creator: 'X' })
+    expect(stops.find((s) => s.id === 'c1').work).toBeNull()
+  })
+})
