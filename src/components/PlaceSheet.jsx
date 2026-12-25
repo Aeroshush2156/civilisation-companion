@@ -7,6 +7,7 @@ import { directionsUrl } from '@/lib/googleMaps'
 import { clipLength, neighbours } from '@/lib/stops'
 import { workFacts } from '@/lib/facts'
 import { visitLink } from '@/lib/visitLink'
+import { wikipediaLink } from '@/lib/wikipediaLink'
 
 export default function PlaceSheet({ stop, stops, visits, onSelect, onClose }) {
   const [playing, setPlaying] = useState(false)
@@ -14,6 +15,7 @@ export default function PlaceSheet({ stop, stops, visits, onSelect, onClose }) {
   const facts = workFacts(stop.work)
   const seen = visits.isSeen(stop)
   const link = directionsUrl(stop.lat, stop.lon)
+  const wiki = wikipediaLink({ url: stop.work?.wikipediaUrl, title: stop.work?.wikipediaTitle, kind: stop.work?.wikipediaKind })
   const visit = visitLink({ url: stop.visitUrl, kind: stop.visitKind })
 
   const go = (target) => { setPlaying(false); onSelect(target.id) }
@@ -29,17 +31,20 @@ export default function PlaceSheet({ stop, stops, visits, onSelect, onClose }) {
         {stop.confidence && stop.confidence !== 'high' && <span className="eyebrow ml-2">location {stop.confidence} confidence</span>}
       </p>
       {stop.notes && <p className="mt-2 max-h-24 overflow-y-auto text-sm leading-snug text-foreground/80">{stop.notes}</p>}
-      {facts.length > 0 && (
+      {(facts.length > 0 || wiki) && (
         <details open className="mt-2 border-t border-border pt-2">
           <summary className="eyebrow cursor-pointer">Facts</summary>
-          <dl className="mt-2 grid max-h-32 grid-cols-[auto_1fr] gap-x-3 gap-y-1 overflow-y-auto text-sm leading-snug">
+          {facts.length > 0 && <dl className="mt-2 grid max-h-32 grid-cols-[auto_1fr] gap-x-3 gap-y-1 overflow-y-auto text-sm leading-snug">
             {facts.map(({ label, value }) => (
               <div key={label} className="contents">
                 <dt className="text-muted-foreground">{label}</dt>
                 <dd>{value}</dd>
               </div>
             ))}
-          </dl>
+          </dl>}
+          {wiki && (
+            <a href={wiki.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm underline underline-offset-2"><ExternalLink className="size-3.5" aria-hidden /> {wiki.label}</a>
+          )}
         </details>
       )}
       <button
