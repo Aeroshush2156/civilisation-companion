@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { AuthProvider, useAuth } from '@/context/AuthContext'
 import { useStops } from '@/hooks/useStops'
+import { useVisits } from '@/hooks/useVisits'
 import TabBar from '@/components/TabBar'
 import MapPage from '@/pages/MapPage'
 import EpisodesPage from '@/pages/EpisodesPage'
@@ -9,6 +10,7 @@ import SignInPage from '@/pages/SignInPage'
 
 function Shell() {
   const { stops, loading, error } = useStops()
+  const visits = useVisits()
   return (
     <>
       {(loading || error) && (
@@ -17,9 +19,9 @@ function Shell() {
         </p>
       )}
       <Routes>
-        <Route path="/" element={<MapPage stops={stops} />} />
-        <Route path="/episodes" element={<EpisodesPage stops={stops} />} />
-        <Route path="/episodes/:n" element={<EpisodePage stops={stops} />} />
+        <Route path="/" element={<MapPage stops={stops} visits={visits} />} />
+        <Route path="/episodes" element={<EpisodesPage stops={stops} visits={visits} />} />
+        <Route path="/episodes/:n" element={<EpisodePage stops={stops} visits={visits} />} />
       </Routes>
       <TabBar />
     </>

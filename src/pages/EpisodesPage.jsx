@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
+import { seenCount } from '@/lib/visits'
 import { EPISODES } from '@/data/episodes'
 
-export default function EpisodesPage({ stops }) {
+export default function EpisodesPage({ stops, visits }) {
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <header className="border-b border-border bg-panel px-4 pb-2 pt-[max(0.875rem,env(safe-area-inset-top))]">
@@ -15,7 +16,7 @@ export default function EpisodesPage({ stops }) {
               <span className="w-9 text-right font-display text-3xl font-semibold text-accent">{i + 1}</span>
               <span>
                 <span className="block font-display text-xl font-semibold leading-tight">{title}</span>
-                <span className="text-xs text-muted-foreground">{stops.filter((s) => s.episode === i + 1).length} places</span>
+                <span className="text-xs text-muted-foreground">{(() => { const c = seenCount(stops.filter((s) => s.episode === i + 1), visits.seen); return `${c.total} items · ${c.seen} visited` })()}</span>
               </span>
             </Link>
           </li>

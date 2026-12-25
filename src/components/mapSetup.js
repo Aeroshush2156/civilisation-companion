@@ -36,4 +36,4 @@ export function mapStyle() {
 }
 
 // Colours mirror the theme tokens in index.css (MapLibre paint properties can't read CSS variables).
-export const PIN = { stop: '#c79a3b', selected: '#b5533c', near: '#4f7f7a', text: '#1d1712', ring: '#f1e8d4' }
+export const PIN = { stop: '#c79a3b', selected: '#b5533c', near: '#4f7f7a', seen: '#5e8f58', text: '#1d1712', ring: '#f1e8d4' }
