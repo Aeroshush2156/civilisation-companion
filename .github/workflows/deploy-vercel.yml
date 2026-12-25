@@ -2,7 +2,7 @@ name: Deploy to Vercel
 run-name: "Deploy (${{ github.ref_name }})"
 
 # Builds the app and deploys it to Vercel with the Vercel CLI (the native Git
-# integration stays off: see ignoreCommand in vercel.json).
+# integration stays off: see git.deploymentEnabled in vercel.json).
 #
 # - push to main: production deploy of the app. For now this points at the
 #   PREVIEW Supabase project (see docs/architecture.md); switch the VITE_*
