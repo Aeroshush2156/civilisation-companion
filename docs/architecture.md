@@ -39,7 +39,7 @@ This app runs on a separate Supabase account on the free tier (Apicius uses the 
 
 ## Putting the app on a phone (Vercel setup, once)
 
-1. Create a Vercel project `civilisation-companion` (no Git connection needed) and an access token.
+1. Create a Vercel project (Chris named it "Civilization Companion"; no Git connection needed, `npx vercel link` does it) and an access token.
 2. GitHub repo settings, Secrets and variables, Actions: add `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` (from `.vercel/project.json` after `npx vercel link`, or the project settings), `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON`, `VITE_PROTOMAPS_KEY`.
 3. Supabase Auth, URL configuration: add the Vercel address as site URL and redirect URL.
 4. Protomaps: add the Vercel address to the key's allowed origins.
