@@ -13,3 +13,10 @@ export function seenCount(stops, seen) {
   const keys = new Set(stops.map(seenKey))
   return { seen: [...keys].filter((k) => seen.has(k)).length, total: keys.size }
 }
+
+// mode: 'all' | 'seen' | 'unseen'
+export function filterBySeen(stops, seen, mode) {
+  if (mode === 'seen') return stops.filter((s) => isSeen(seen, s))
+  if (mode === 'unseen') return stops.filter((s) => !isSeen(seen, s))
+  return stops
+}

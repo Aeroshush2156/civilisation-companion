@@ -38,3 +38,18 @@ describe('seenCount', () => {
     expect(seenCount(stops.filter((s) => s.episode === 2), new Set(['w:w1']))).toEqual({ seen: 0, total: 1 })
   })
 })
+
+import { filterBySeen } from '@/lib/visits'
+
+describe('filterBySeen', () => {
+  const seen = new Set(['w:w1'])
+  it('keeps everything for "all"', () => {
+    expect(filterBySeen(stops, seen, 'all')).toHaveLength(4)
+  })
+  it('keeps only seen things, including every clip of a seen work', () => {
+    expect(filterBySeen(stops, seen, 'seen').map((s) => s.id)).toEqual(['c1', 'c2'])
+  })
+  it('keeps only things not yet seen', () => {
+    expect(filterBySeen(stops, seen, 'unseen').map((s) => s.id)).toEqual(['c3', 'c4'])
+  })
+})
