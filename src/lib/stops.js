@@ -35,6 +35,7 @@ function toWork(w) {
     yearStarted: w.year_started, yearCompleted: w.year_completed, circa: w.circa,
     style: w.style, commissioner: w.commissioner, medium: w.medium, size: w.size,
     museum: w.museum, visiting: w.visiting, sources: w.sources ?? [],
+    wikipediaUrl: w.wikipedia_url ?? null, wikipediaTitle: w.wikipedia_title ?? null, wikipediaKind: w.wikipedia_kind ?? null,
   }
 }
 

@@ -14,6 +14,7 @@ Scaffold in place: map, place sheet with full-screen clip player, episode list a
 - "Near me" highlights the closest places.
 - An episode list, with each episode's places in order.
 - Map markers show how many items a group holds ("3/9" when partly visited), turn green once visited, and a group that cannot be split by zooming opens a list. A filter shows all, visited or not visited items.
+- The Facts section links to the work's Wikipedia article, or to a related article (labelled with its name) where the work has none.
 - Mark a place as "visited". Ticks are per work, so a painting shown in several clips counts once, and each episode shows how many you have visited.
 
 ## Stack
