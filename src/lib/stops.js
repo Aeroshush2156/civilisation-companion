@@ -18,6 +18,8 @@ export function flattenClips(rows) {
       lon: r.places.lon,
       confidence: r.places.location_confidence,
       notes: r.places.notes,
+      visitUrl: r.places.visit_url ?? null,
+      visitKind: r.places.visit_kind ?? null,
       workId: r.work_id ?? null,
       work: r.works ? toWork(r.works) : null,
       startS: r.start_s,
