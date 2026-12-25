@@ -1,6 +1,6 @@
 // "Explore similar": suggestions attached to a work. Mostly things outside the series; a
 // suggestion that is also in the app carries the id of that work so the sheet can jump to it.
-// Rows come from works.select('work_suggestions(...)').
+// Rows come from works.select('work_suggestions!work_suggestions_work_id_fkey(...)'): the hint is needed because the table also points at works through in_app_work_id.
 import { wikipediaLink } from '@/lib/wikipediaLink'
 
 export function toSuggestions(rows) {
