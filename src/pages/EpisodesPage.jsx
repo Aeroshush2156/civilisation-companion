@@ -16,7 +16,7 @@ export default function EpisodesPage({ stops, visits }) {
               <span className="w-9 text-right font-display text-3xl font-semibold text-accent">{i + 1}</span>
               <span>
                 <span className="block font-display text-xl font-semibold leading-tight">{title}</span>
-                <span className="text-xs text-muted-foreground">{(() => { const c = seenCount(stops.filter((s) => s.episode === i + 1), visits.seen); return `${c.total} items · ${c.seen} seen` })()}</span>
+                <span className="text-xs text-muted-foreground">{(() => { const c = seenCount(stops.filter((s) => s.episode === i + 1), visits.seen); return `${c.total} items · ${c.seen} visited` })()}</span>
               </span>
             </Link>
           </li>

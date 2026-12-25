@@ -48,7 +48,7 @@ export default function PlaceSheet({ stop, stops, visits, onSelect, onClose }) {
         <Play aria-hidden /> Play clip · {clipLength(stop)} s
       </button>
       <Button variant={seen ? 'default' : 'outline'} className="mb-2 w-full" aria-pressed={seen} onClick={() => visits.toggle(stop)}>
-        <Check /> {seen ? 'Seen in real life' : 'Mark as seen in real life'}
+        <Check /> {seen ? 'Visited' : 'Mark as visited'}
       </Button>
       {visits.error && <p role="alert" className="mb-2 text-xs text-destructive">Could not save: {visits.error}</p>}
       <div className="flex gap-2">

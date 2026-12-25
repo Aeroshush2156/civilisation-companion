@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import { isSeen, seenKey, seenKeysFromRows } from '@/lib/visits'
 
-// The signed-in user's "seen in real life" ticks. Without Supabase (demo mode) they live in memory only.
+// The signed-in user's "visited" ticks. Without Supabase (demo mode) they live in memory only.
 export function useVisits() {
   const [seen, setSeen] = useState(new Set())
   const [error, setError] = useState(null)

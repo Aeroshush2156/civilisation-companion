@@ -1,4 +1,4 @@
-// "Seen in real life" is tracked per thing, not per clip: a work shown in several clips is one thing.
+// "Visited" is tracked per thing, not per clip: a work shown in several clips is one thing.
 // Clips with no linked work stand for themselves.
 
 export const seenKey = (stop) => (stop.workId ? `w:${stop.workId}` : `c:${stop.id}`)

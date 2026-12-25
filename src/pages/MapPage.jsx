@@ -62,8 +62,8 @@ export default function MapPage({ stops, visits }) {
           </button>
         ))}
       </div>
-      <div className="flex gap-1.5 bg-panel px-4 pb-2.5" role="group" aria-label="Filter by seen">
-        {[['all', 'All'], ['unseen', 'Not seen'], ['seen', 'Seen']].map(([mode, label]) => (
+      <div className="flex gap-1.5 bg-panel px-4 pb-2.5" role="group" aria-label="Filter by visited">
+        {[['all', 'All'], ['unseen', 'Not visited'], ['seen', 'Visited']].map(([mode, label]) => (
           <button
             key={mode}
             type="button"
@@ -97,7 +97,7 @@ export default function MapPage({ stops, visits }) {
                   <button type="button" onClick={() => { setChoices(null); select(c.id) }} className="flex w-full cursor-pointer items-baseline gap-3 border-b border-land py-2 text-left">
                     <span className="eyebrow w-10 shrink-0">Ep {c.episode}</span>
                     <span className="font-display text-lg leading-tight">{c.title ?? c.name}</span>
-                    {visits.isSeen(c) && <Check className="ml-auto size-4 shrink-0 self-center text-accent" aria-label="Seen" />}
+                    {visits.isSeen(c) && <Check className="ml-auto size-4 shrink-0 self-center text-accent" aria-label="Visited" />}
                   </button>
                 </li>
               ))}

@@ -19,7 +19,7 @@ export default function EpisodePage({ stops, visits }) {
         <Link to="/episodes" className="eyebrow">‹ Episodes</Link>
         <div className="eyebrow mt-1">Episode {n}</div>
         <h1 className="font-display text-2xl font-semibold tracking-wide">{episodeTitle(n)}</h1>
-        <p className="text-xs text-muted-foreground">{count.seen} of {count.total} seen in real life</p>
+        <p className="text-xs text-muted-foreground">{count.seen} of {count.total} visited</p>
       </header>
       <ul className="flex-1 overflow-y-auto pb-72">
         {list.length === 0 && <li className="p-4 text-sm text-muted-foreground">No places yet.</li>}
@@ -31,7 +31,7 @@ export default function EpisodePage({ stops, visits }) {
                 <span className="block font-display text-lg font-semibold leading-tight">{s.name}</span>
                 <span className="text-xs text-muted-foreground">{s.country} · {clipLength(s)} s clip</span>
               </span>
-              {visits.isSeen(s) && <Check className="ml-auto size-4 shrink-0 self-center text-accent" aria-label="Seen" />}
+              {visits.isSeen(s) && <Check className="ml-auto size-4 shrink-0 self-center text-accent" aria-label="Visited" />}
             </button>
           </li>
         ))}
