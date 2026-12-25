@@ -1,11 +1,12 @@
 import { useState } from 'react'
-import { Check, ChevronLeft, ChevronRight, Navigation, Play, X } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, ExternalLink, Navigation, Play, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import PlayerOverlay from '@/components/PlayerOverlay'
 import { episodeTitle } from '@/data/episodes'
 import { directionsUrl } from '@/lib/googleMaps'
 import { clipLength, neighbours } from '@/lib/stops'
 import { workFacts } from '@/lib/facts'
+import { visitLink } from '@/lib/visitLink'
 
 export default function PlaceSheet({ stop, stops, visits, onSelect, onClose }) {
   const [playing, setPlaying] = useState(false)
@@ -13,6 +14,7 @@ export default function PlaceSheet({ stop, stops, visits, onSelect, onClose }) {
   const facts = workFacts(stop.work)
   const seen = visits.isSeen(stop)
   const link = directionsUrl(stop.lat, stop.lon)
+  const visit = visitLink({ url: stop.visitUrl, kind: stop.visitKind })
 
   const go = (target) => { setPlaying(false); onSelect(target.id) }
 
@@ -50,6 +52,11 @@ export default function PlaceSheet({ stop, stops, visits, onSelect, onClose }) {
       <Button variant={seen ? 'default' : 'outline'} className="mb-2 w-full" aria-pressed={seen} onClick={() => visits.toggle(stop)}>
         <Check /> {seen ? 'Visited' : 'Mark as visited'}
       </Button>
+      {visit && (
+        <Button asChild variant="outline" className="mb-2 w-full">
+          <a href={visit.url} target="_blank" rel="noopener noreferrer"><ExternalLink /> {visit.label}</a>
+        </Button>
+      )}
       {visits.error && <p role="alert" className="mb-2 text-xs text-destructive">Could not save: {visits.error}</p>}
       <div className="flex gap-2">
         <Button variant="outline" className="min-w-0 flex-1 px-2" disabled={!prev} onClick={() => go(prev)}><ChevronLeft /> Prev</Button>
