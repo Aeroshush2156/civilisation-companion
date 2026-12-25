@@ -1,0 +1,13 @@
+{
+  "name": "Civilisation Companion",
+  "short_name": "Civilisation",
+  "description": "The places filmed in Kenneth Clark's Civilisation, with a clip at each.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#17261f",
+  "theme_color": "#17261f",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

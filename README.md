@@ -41,3 +41,5 @@ src/        React app (components, pages, hooks, lib with unit-tested logic)
 supabase/   migrations and seed template
 docs/       architecture, database, design, ADRs
 ```
+
+- Installable on a phone home screen (web manifest and icon); deployed to Vercel from `main`.
