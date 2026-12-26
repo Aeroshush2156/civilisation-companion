@@ -17,6 +17,8 @@ Scaffold in place: map, place sheet with full-screen clip player, episode list a
 - The Facts section links to the work's Wikipedia article, or to a related article (labelled with its name) where the work has none.
 - "Explore similar" under Facts suggests places and works beyond the series, each with where to see it now and why; picks that are also in the app link to their clip (episode 9 so far).
 - Mark a place as "visited". Ticks are per work, so a painting shown in several clips counts once, and each episode shows how many you have visited.
+- Sign-in is open to anyone with a Google account, capped at 20 accounts by a database trigger (`enforce_user_limit`); later sign-ups see "the app is full for now".
+- Send feedback from a tab in the app; notes are saved to the database for the owner to read.
 
 ## Stack
 

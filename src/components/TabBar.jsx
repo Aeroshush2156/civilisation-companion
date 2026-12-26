@@ -12,6 +12,7 @@ export default function TabBar() {
     <nav className="flex border-t border-border bg-panel pb-[env(safe-area-inset-bottom)]">
       <NavLink to="/" end className={tab}>Map</NavLink>
       <NavLink to="/episodes" className={tab}>Episodes</NavLink>
+      <NavLink to="/feedback" className={tab}>Feedback</NavLink>
     </nav>
   )
 }
