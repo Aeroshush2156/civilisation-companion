@@ -15,6 +15,7 @@ Scaffold in place: map, place sheet with full-screen clip player, episode list a
 - An episode list, with each episode's places in order.
 - Map markers show how many items a group holds ("3/9" when partly visited), turn green once visited, and a group that cannot be split by zooming opens a list. A filter shows all, visited or not visited items.
 - The Facts section links to the work's Wikipedia article, or to a related article (labelled with its name) where the work has none.
+- "Explore similar" under Facts suggests places and works beyond the series, each with where to see it now and why; picks that are also in the app link to their clip (episode 9 so far).
 - Mark a place as "visited". Ticks are per work, so a painting shown in several clips counts once, and each episode shows how many you have visited.
 
 ## Stack
