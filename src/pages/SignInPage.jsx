@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { signInWithGoogle } from '@/context/AuthContext'
 import { signInErrorMessage } from '@/lib/authError'
@@ -12,6 +13,9 @@ export default function SignInPage() {
       </div>
       <Button size="default" onClick={signInWithGoogle}>Sign in with Google</Button>
       {error && <p role="alert" className="text-sm text-muted-foreground">{error}</p>}
+    <p className="text-xs text-muted-foreground">
+        <Link to="/privacy" className="underline">Privacy</Link> · <Link to="/terms" className="underline">Terms</Link>
+      </p>
     </main>
   )
 }
