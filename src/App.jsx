@@ -7,6 +7,7 @@ import MapPage from '@/pages/MapPage'
 import EpisodesPage from '@/pages/EpisodesPage'
 import EpisodePage from '@/pages/EpisodePage'
 import SignInPage from '@/pages/SignInPage'
+import FeedbackPage from '@/pages/FeedbackPage'
 
 function Shell() {
   const { stops, loading, error } = useStops()
@@ -22,6 +23,7 @@ function Shell() {
         <Route path="/" element={<MapPage stops={stops} visits={visits} />} />
         <Route path="/episodes" element={<EpisodesPage stops={stops} visits={visits} />} />
         <Route path="/episodes/:n" element={<EpisodePage stops={stops} visits={visits} />} />
+        <Route path="/feedback" element={<FeedbackPage />} />
       </Routes>
       <TabBar />
     </>
