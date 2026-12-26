@@ -12,6 +12,8 @@ All tables have RLS enabled with SELECT policies for `authenticated` users only 
 | `visits` | `id` (PK), `user_id` (FK, defaults to the caller), `work_id` (FK, nullable), `clip_id` (FK, nullable), `created_at` | The things a user has visited in real life. Exactly one of `work_id` and `clip_id` is set: the work when the clip shows one, otherwise the clip. One row per user and thing. RLS: users read, insert and delete only their own rows. |
 | `feedback` | `id` (PK), `user_id` (FK, defaults to the caller), `message` (1 to 2000 chars), `page`, `created_at` | Notes from invited users. RLS: insert own rows only; no read policy, so only the owner reads them in the Supabase dashboard. |
 
+Account limit: a trigger on `auth.users` (`public.enforce_user_limit`) rejects sign-ups once 20 accounts exist. Change the number in the function to raise it.
+
 **Storage:** bucket `clips` is private. A SELECT policy on `storage.objects` lets signed-in users read it; the app requests a one-hour signed URL when a clip is played.
 
 Planned: `visits` (a "been there" tick, per user).
